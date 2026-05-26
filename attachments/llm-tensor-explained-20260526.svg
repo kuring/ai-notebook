@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">大模型中的张量示意图</title>
+  <desc id="desc">展示文字输入如何经过 tokenizer、embedding 变成 token 数量乘以向量维度的张量，并在 Transformer 中持续变换。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#425466" />
+    </marker>
+    <linearGradient id="panel" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#eef6f3" />
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#182230" flood-opacity="0.14" />
+    </filter>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font: 700 34px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #182230; }
+      .subtitle { font: 400 18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #52606d; }
+      .section { font: 700 20px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #1f2937; }
+      .label { font: 500 16px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #334155; }
+      .small { font: 400 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+      .mono { font: 600 15px "SFMono-Regular", Consolas, monospace; fill: #334155; }
+      .panel { fill: url(#panel); stroke: #d4dde5; stroke-width: 1.5; rx: 22; filter: url(#softShadow); }
+      .chip { fill: #fff7ed; stroke: #fed7aa; stroke-width: 1.5; rx: 16; }
+      .vector { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 1.5; rx: 10; }
+      .cellA { fill: #dbeafe; stroke: #93c5fd; }
+      .cellB { fill: #dcfce7; stroke: #86efac; }
+      .cellC { fill: #fae8ff; stroke: #e9a5f8; }
+      .edge { stroke: #425466; stroke-width: 2.5; marker-end: url(#arrow); fill: none; }
+      .hint { fill: #fefce8; stroke: #fde68a; stroke-width: 1.5; rx: 18; }
+      .transformer { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 1.5; rx: 18; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1200" height="760" />
+  <text x="70" y="70" class="title">模型里的张量：把一句话变成可计算的数字表格</text>
+  <text x="70" y="105" class="subtitle">大模型不是直接“读文字”，而是在一层层变换 token 对应的数字张量。</text>
+
+  <rect x="58" y="145" width="1084" height="535" class="panel" />
+
+  <text x="100" y="202" class="section">1. 输入文字</text>
+  <rect x="95" y="225" width="185" height="66" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="126" y="265" class="label">“我喜欢 AI”</text>
+
+  <path d="M 295 258 C 330 258, 345 258, 380 258" class="edge" />
+
+  <text x="402" y="202" class="section">2. Tokenizer 切分</text>
+  <rect x="390" y="230" width="70" height="42" class="chip" />
+  <rect x="475" y="230" width="70" height="42" class="chip" />
+  <rect x="560" y="230" width="70" height="42" class="chip" />
+  <text x="413" y="257" class="label">我</text>
+  <text x="491" y="257" class="label">喜欢</text>
+  <text x="584" y="257" class="label">AI</text>
+  <text x="398" y="303" class="small">每个 token 会得到一个编号</text>
+
+  <path d="M 650 258 C 682 258, 700 258, 735 258" class="edge" />
+
+  <text x="760" y="202" class="section">3. Embedding 转成向量</text>
+  <rect x="755" y="221" width="290" height="95" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="780" y="244" width="220" height="20" class="vector" />
+  <rect x="780" y="270" width="220" height="20" class="vector" />
+  <rect x="780" y="296" width="220" height="20" class="vector" />
+  <text x="795" y="259" class="mono">[0.12, -0.44, ...]</text>
+  <text x="795" y="285" class="mono">[0.31,  0.07, ...]</text>
+  <text x="795" y="311" class="mono">[-0.20, 0.58, ...]</text>
+  <text x="1012" y="259" class="small">我</text>
+  <text x="1012" y="285" class="small">喜欢</text>
+  <text x="1012" y="311" class="small">AI</text>
+
+  <path d="M 900 340 C 900 370, 900 390, 900 422" class="edge" />
+
+  <text x="285" y="395" class="section">4. 堆成张量：token 数量 × 向量维度</text>
+  <text x="285" y="423" class="small">一行代表一个 token，一列代表一个向量维度；整张表就是模型要计算的数字盒子。</text>
+
+  <g transform="translate(285 455)">
+    <text x="-78" y="50" class="label">我</text>
+    <text x="-92" y="104" class="label">喜欢</text>
+    <text x="-82" y="158" class="label">AI</text>
+    <text x="55" y="-18" class="small">dim 1</text>
+    <text x="145" y="-18" class="small">dim 2</text>
+    <text x="236" y="-18" class="small">dim 3</text>
+    <text x="330" y="-18" class="small">...</text>
+    <rect x="0" y="0" width="420" height="54" class="cellA" rx="8" />
+    <rect x="0" y="54" width="420" height="54" class="cellB" rx="8" />
+    <rect x="0" y="108" width="420" height="54" class="cellC" rx="8" />
+    <line x1="105" y1="0" x2="105" y2="162" stroke="#ffffff" stroke-width="3" />
+    <line x1="210" y1="0" x2="210" y2="162" stroke="#ffffff" stroke-width="3" />
+    <line x1="315" y1="0" x2="315" y2="162" stroke="#ffffff" stroke-width="3" />
+    <text x="38" y="34" class="mono">0.12</text>
+    <text x="137" y="34" class="mono">-0.44</text>
+    <text x="247" y="34" class="mono">0.09</text>
+    <text x="344" y="34" class="mono">...</text>
+    <text x="38" y="88" class="mono">0.31</text>
+    <text x="143" y="88" class="mono">0.07</text>
+    <text x="247" y="88" class="mono">0.52</text>
+    <text x="344" y="88" class="mono">...</text>
+    <text x="31" y="142" class="mono">-0.20</text>
+    <text x="143" y="142" class="mono">0.58</text>
+    <text x="240" y="142" class="mono">-0.11</text>
+    <text x="344" y="142" class="mono">...</text>
+  </g>
+
+  <path d="M 735 535 C 770 535, 795 535, 830 535" class="edge" />
+
+  <rect x="850" y="475" width="235" height="122" class="transformer" />
+  <text x="895" y="517" class="section">Transformer</text>
+  <text x="883" y="550" class="small">Attention 比较 token 关系</text>
+  <text x="883" y="575" class="small">前馈网络提炼中间特征</text>
+
+  <path d="M 970 610 C 970 635, 970 642, 970 665" class="edge" />
+
+  <rect x="800" y="675" width="345" height="48" class="hint" />
+  <text x="826" y="705" class="label">输出仍是张量，再用于预测下一个 token</text>
+
+  <rect x="95" y="624" width="525" height="56" class="hint" />
+  <text x="120" y="656" class="label">读图口诀：先看形状，再看每一维代表什么，最后看它经过层后如何变化。</text>
+</svg>

@@ -1,0 +1,9 @@
+.DS_Store
+
+# Obsidian local state. Keep vault content in git, skip machine/session state.
+.obsidian/
+
+# Temporary exports and drafts.
+*.tmp
+*.bak
+~$*

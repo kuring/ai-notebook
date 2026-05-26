@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">大模型训练与偏好对齐流程</title>
+  <desc id="desc">展示预训练、SFT、RLHF/RLAIF 三个阶段如何把基础模型逐步训练成更会遵循指令和偏好的助手模型。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#425466" />
+    </marker>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#182230" flood-opacity="0.13" />
+    </filter>
+    <linearGradient id="stageA" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#eff6ff" />
+      <stop offset="100%" stop-color="#eef2ff" />
+    </linearGradient>
+    <linearGradient id="stageB" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#ecfdf5" />
+      <stop offset="100%" stop-color="#f0fdfa" />
+    </linearGradient>
+    <linearGradient id="stageC" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#fff7ed" />
+      <stop offset="100%" stop-color="#fefce8" />
+    </linearGradient>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font: 700 34px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #182230; }
+      .subtitle { font: 400 18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #52606d; }
+      .stageTitle { font: 700 23px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #1f2937; }
+      .label { font: 500 16px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #334155; }
+      .small { font: 400 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+      .tiny { font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+      .mono { font: 600 14px "SFMono-Regular", Consolas, monospace; fill: #334155; }
+      .panel { fill: #f8fafc; stroke: #d4dde5; stroke-width: 1.5; rx: 22; filter: url(#softShadow); }
+      .boxA { fill: url(#stageA); stroke: #bfdbfe; stroke-width: 1.5; rx: 18; }
+      .boxB { fill: url(#stageB); stroke: #99f6e4; stroke-width: 1.5; rx: 18; }
+      .boxC { fill: url(#stageC); stroke: #fed7aa; stroke-width: 1.5; rx: 18; }
+      .data { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.3; rx: 12; }
+      .model { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.5; rx: 16; }
+      .edge { stroke: #425466; stroke-width: 2.5; marker-end: url(#arrow); fill: none; }
+      .thinEdge { stroke: #64748b; stroke-width: 1.8; marker-end: url(#arrow); fill: none; }
+      .chip { fill: #ffffff; stroke: #d8b4fe; stroke-width: 1.3; rx: 15; }
+      .note { fill: #ffffff; stroke: #fde68a; stroke-width: 1.5; rx: 18; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1200" height="720" />
+  <text x="70" y="70" class="title">大模型训练：从会续写，到会听指令，再到符合偏好</text>
+  <text x="70" y="106" class="subtitle">Pre-Training 建地基，SFT 教会任务形式，RLHF / RLAIF 调整回答选择。</text>
+
+  <rect x="58" y="145" width="1084" height="465" class="panel" />
+
+  <g transform="translate(90 185)">
+    <rect width="300" height="310" class="boxA" />
+    <text x="28" y="45" class="stageTitle">1. 预训练</text>
+    <text x="28" y="75" class="small">Pre-Training</text>
+
+    <rect x="28" y="105" width="244" height="58" class="data" />
+    <text x="48" y="130" class="label">海量文本、代码、网页</text>
+    <text x="48" y="151" class="tiny">普通语料为主</text>
+
+    <path d="M 150 170 L 150 205" class="thinEdge" />
+
+    <rect x="55" y="215" width="190" height="58" class="model" />
+    <text x="86" y="240" class="label">预测下一个 token</text>
+    <text x="90" y="261" class="tiny">学语言规律和知识关联</text>
+
+    <text x="28" y="300" class="mono">产物：base model</text>
+  </g>
+
+  <path d="M 407 340 C 440 340, 455 340, 488 340" class="edge" />
+
+  <g transform="translate(500 185)">
+    <rect width="300" height="310" class="boxB" />
+    <text x="28" y="45" class="stageTitle">2. SFT</text>
+    <text x="28" y="75" class="small">监督微调 / 指令微调</text>
+
+    <rect x="28" y="105" width="244" height="58" class="data" />
+    <text x="48" y="130" class="label">任务 → 理想回答</text>
+    <text x="48" y="151" class="tiny">总结、翻译、代码、格式输出</text>
+
+    <path d="M 150 170 L 150 205" class="thinEdge" />
+
+    <rect x="55" y="215" width="190" height="58" class="model" />
+    <text x="82" y="240" class="label">学习遵循指令</text>
+    <text x="82" y="261" class="tiny">像助手一样完成任务</text>
+
+    <text x="28" y="300" class="mono">产物：instruction model</text>
+  </g>
+
+  <path d="M 817 340 C 850 340, 865 340, 898 340" class="edge" />
+
+  <g transform="translate(910 185)">
+    <rect width="200" height="310" class="boxC" />
+    <text x="24" y="45" class="stageTitle">3. 偏好对齐</text>
+    <text x="24" y="75" class="small">RLHF / RLAIF / DPO</text>
+
+    <rect x="24" y="105" width="152" height="58" class="data" />
+    <text x="44" y="130" class="label">回答 A vs B</text>
+    <text x="44" y="151" class="tiny">人类或 AI 给偏好</text>
+
+    <path d="M 100 170 L 100 205" class="thinEdge" />
+
+    <rect x="24" y="215" width="152" height="58" class="model" />
+    <text x="49" y="240" class="label">学习选更好</text>
+    <text x="42" y="261" class="tiny">有帮助、诚实、安全</text>
+
+    <text x="24" y="300" class="mono">aligned model</text>
+  </g>
+
+  <rect x="110" y="535" width="980" height="48" class="note" />
+  <text x="137" y="566" class="label">Agent 视角：SFT 影响指令遵循和工具参数生成；偏好对齐影响是否澄清、确认、拒绝高风险动作或选择合适工具。</text>
+
+  <g transform="translate(210 635)">
+    <rect x="0" y="0" width="155" height="38" class="chip" />
+    <text x="28" y="25" class="small">懂语言和知识</text>
+    <path d="M 170 19 L 220 19" class="edge" />
+    <rect x="235" y="0" width="155" height="38" class="chip" />
+    <text x="265" y="25" class="small">会按指令办事</text>
+    <path d="M 405 19 L 455 19" class="edge" />
+    <rect x="470" y="0" width="195" height="38" class="chip" />
+    <text x="496" y="25" class="small">更符合人类偏好</text>
+  </g>
+</svg>
