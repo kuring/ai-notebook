@@ -4,6 +4,9 @@
 
 ## Agent 项目方向
 
+- [ ] Ikki：从零开发 Coding Agent
+  - 代码仓库：`/Users/kuring/my_git/ikki`
+  - 项目路线：`/Users/kuring/my_git/ikki/docs/roadmap.md`
 - [ ] 最小 Tool-Calling Agent
 - [ ] 个人知识库 RAG
 - [ ] 论文阅读助手

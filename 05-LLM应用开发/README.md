@@ -13,10 +13,14 @@
 
 ## API 与工具调用
 
-- Chat Completion / Responses API
+- [[常用大模型调用 API|常用大模型调用 API 总览]]
+- [[常用大模型调用 API#Responses API|OpenAI Responses API]]
+- [[常用大模型调用 API#Chat Completions API|OpenAI Chat Completions API]]
+- [[常用大模型调用 API#Anthropic 系：Claude Messages API|Anthropic Claude Messages API]]
+- [[常用大模型调用 API#流式输出格式|流式输出]]
+- [[常用大模型调用 API#服务端 Prompt Cache|服务端 Prompt Cache]]
 - Function Calling / Tool Calling
 - Structured Outputs
-- 流式输出
 - 多轮对话状态管理
 - 错误处理与重试
 
@@ -42,6 +46,7 @@
 ## 待补笔记
 
 - [ ] [[Prompt Engineering]]
+- [x] [[常用大模型调用 API]]
 - [ ] [[结构化输出]]
 - [ ] [[工具调用]]
 - [ ] [[Agent Prompt 设计]]

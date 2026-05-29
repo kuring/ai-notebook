@@ -23,6 +23,10 @@ Coding Agent 是面向代码仓库执行开发、调试、测试和代码审查�
 - 测试运行
 - Git diff
 
+## 工作流方法
+
+- [[07-Agent/Coding Agent 工作流/OpenSpec|OpenSpec]]
+
 ## 后续问题
 
 - [ ] Coding Agent 如何避免误改无关文件？

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520" role="img" aria-labelledby="title desc">
+  <title id="title">OpenSpec file map</title>
+  <desc id="desc">A visual map of OpenSpec folders including specs, changes, proposal, design, tasks, delta specs, and archive.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="520" fill="#f8fafc"/>
+  <text x="50" y="54" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#1a202c">OpenSpec 目录怎么读</text>
+  <text x="50" y="86" font-family="Arial, sans-serif" font-size="16" fill="#475569">把它想成三块：当前说明书、待实现变更、已完成历史。</text>
+
+  <rect x="50" y="125" width="300" height="310" rx="8" fill="#ecfeff" stroke="#06b6d4" stroke-width="2"/>
+  <text x="78" y="162" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#155e75">specs/</text>
+  <text x="78" y="190" font-family="Arial, sans-serif" font-size="15" fill="#164e63">项目当前能力</text>
+  <rect x="78" y="220" width="244" height="62" rx="6" fill="#ffffff" stroke="#a5f3fc"/>
+  <text x="100" y="245" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">auth/spec.md</text>
+  <text x="100" y="266" font-family="Arial, sans-serif" font-size="13" fill="#475569">登录、会话、权限的现状</text>
+  <rect x="78" y="300" width="244" height="62" rx="6" fill="#ffffff" stroke="#a5f3fc"/>
+  <text x="100" y="325" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">ui/spec.md</text>
+  <text x="100" y="346" font-family="Arial, sans-serif" font-size="13" fill="#475569">界面行为的现状</text>
+  <text x="78" y="397" font-family="Arial, sans-serif" font-size="14" fill="#155e75">归档后，delta spec 会合并到这里。</text>
+
+  <rect x="400" y="125" width="350" height="310" rx="8" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+  <text x="428" y="162" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#9a3412">changes/add-2fa/</text>
+  <text x="428" y="190" font-family="Arial, sans-serif" font-size="15" fill="#7c2d12">一次正在推进的变更</text>
+  <rect x="428" y="218" width="294" height="38" rx="6" fill="#ffffff" stroke="#fed7aa"/>
+  <text x="448" y="242" font-family="Arial, sans-serif" font-size="14" fill="#0f172a">proposal.md：为什么改，范围是什么</text>
+  <rect x="428" y="267" width="294" height="38" rx="6" fill="#ffffff" stroke="#fed7aa"/>
+  <text x="448" y="291" font-family="Arial, sans-serif" font-size="14" fill="#0f172a">design.md：技术方案和取舍</text>
+  <rect x="428" y="316" width="294" height="38" rx="6" fill="#ffffff" stroke="#fed7aa"/>
+  <text x="448" y="340" font-family="Arial, sans-serif" font-size="14" fill="#0f172a">tasks.md：实现步骤清单</text>
+  <rect x="428" y="365" width="294" height="38" rx="6" fill="#ffffff" stroke="#fed7aa"/>
+  <text x="448" y="389" font-family="Arial, sans-serif" font-size="14" fill="#0f172a">specs/auth/spec.md：这次的 delta</text>
+
+  <rect x="800" y="125" width="250" height="310" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="828" y="162" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#334155">archive/</text>
+  <text x="828" y="190" font-family="Arial, sans-serif" font-size="15" fill="#475569">已完成变更历史</text>
+  <rect x="828" y="225" width="194" height="54" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="848" y="248" font-family="Arial, sans-serif" font-size="13" fill="#0f172a">2026-05-29-add-2fa/</text>
+  <text x="848" y="267" font-family="Arial, sans-serif" font-size="12" fill="#64748b">保留当时的计划和证据</text>
+  <rect x="828" y="300" width="194" height="54" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="848" y="323" font-family="Arial, sans-serif" font-size="13" fill="#0f172a">2026-06-03-fix-login/</text>
+  <text x="848" y="342" font-family="Arial, sans-serif" font-size="12" fill="#64748b">以后复盘时能追踪</text>
+
+  <line x1="750" y1="384" x2="792" y2="384" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="771" y="367" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#475569">完成后</text>
+  <path d="M 575 445 C 500 492, 275 492, 205 445" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
+  <text x="390" y="489" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#475569">delta spec 同步成 specs/ 里的现状说明</text>
+</svg>

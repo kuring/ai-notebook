@@ -2,6 +2,14 @@
 
 这个目录是整份笔记的主线，记录 AI Agent 的架构、工具调用、规划执行、记忆、反思、评测和工程化方法。
 
+## 实践主线
+
+- Ikki：从零开发 Coding Agent
+  - 代码仓库：`/Users/kuring/my_git/ikki`
+  - 项目路线：`/Users/kuring/my_git/ikki/docs/roadmap.md`
+
+`07-Agent/` 只保留 Agent 通用概念笔记；和 `ikki` 代码强绑定的路线、阶段拆解、里程碑和复盘放在代码仓库的 `docs/` 下。
+
 ## 核心问题
 
 - Agent 和普通 Chatbot 有什么区别？
