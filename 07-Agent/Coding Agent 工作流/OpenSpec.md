@@ -146,9 +146,7 @@ OpenSpec 的新工作流里有 sync 概念：把变更里的 delta specs 同步�
 
 是否有单独的 `/opsx:sync` 命令，取决于你当前 OpenSpec profile 和 Codex prompt 是否生成了对应文件。可以这样检查：
 
-```bash
-ls ~/.codex/prompts | grep '^opsx-'
-```
+可以在 Codex 的 prompts 配置目录中检查是否存在 `opsx-sync.md`。
 
 如果没有 `opsx-sync.md`，通常在 `/opsx:archive` 时让 Codex 根据提示完成同步或询问是否同步即可。
 
@@ -182,10 +180,10 @@ openspec view
 
 ### 第一步：在目标代码仓库安装 OpenSpec
 
-OpenSpec 是给具体代码项目用的，不是给这个笔记仓库本身用的。假设你要在 `/Users/kuring/my_git/ikki` 里使用：
+OpenSpec 是给具体代码项目用的，不是给这个笔记仓库本身用的。假设你要在某个目标代码仓库里使用：
 
 ```bash
-cd /Users/kuring/my_git/ikki
+cd <target-code-repo>
 npm install -g @fission-ai/openspec@latest
 openspec init --tools codex
 ```
@@ -194,13 +192,12 @@ openspec init --tools codex
 
 ### 第二步：重启或刷新 Codex
 
-OpenSpec 会为 Codex 生成提示词/命令文件。官方支持工具说明里写到，Codex 的命令文件会放在 `$CODEX_HOME/prompts/`，如果没有设置 `$CODEX_HOME`，通常就是 `~/.codex/prompts/`。
+OpenSpec 会为 Codex 生成提示词/命令文件。官方支持工具说明里写到，这些文件会放在 Codex 的 prompts 配置目录中。
 
 如果你发现 slash command 没出现，先做三件事：
 
 ```bash
 openspec update
-ls ~/.codex/prompts | grep opsx
 openspec list
 ```
 

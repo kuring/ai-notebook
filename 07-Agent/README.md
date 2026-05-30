@@ -5,10 +5,10 @@
 ## 实践主线
 
 - Ikki：从零开发 Coding Agent
-  - 代码仓库：`/Users/kuring/my_git/ikki`
-  - 项目路线：`/Users/kuring/my_git/ikki/docs/roadmap.md`
+  - 代码仓库：Ikki 项目仓库
+  - 项目路线：Ikki 项目路线文档
 
-`07-Agent/` 只保留 Agent 通用概念笔记；和 `ikki` 代码强绑定的路线、阶段拆解、里程碑和复盘放在代码仓库的 `docs/` 下。
+本目录只保留 Agent 通用概念笔记；和 Ikki 代码强绑定的路线、阶段拆解、里程碑和复盘放在 Ikki 项目仓库中。
 
 ## 核心问题
 
